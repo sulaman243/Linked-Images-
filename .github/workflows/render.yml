@@ -1,0 +1,28 @@
+name: Render LinkedIn post images
+on:
+  push:
+    paths: ['posts/*.json', 'template/**', 'render/**', '.github/workflows/render.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install renderer and fonts
+        run: |
+          npm i --no-save playwright@1.49.1 @fontsource/plus-jakarta-sans@5.1.1
+          npx playwright install --with-deps chromium
+          mkdir -p template/fonts
+          cp node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-{400,600,700,800}-normal.woff2 template/fonts/
+      - name: Render
+        run: node render/render.js
+      - name: Commit images
+        run: |
+          git config user.name "post-image-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add posts/*.png
+          git diff --cached --quiet || (git commit -m "Render post images" && git pull --rebase && git push)

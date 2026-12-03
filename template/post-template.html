@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  Muhammad Sulaman - LinkedIn post infographic template (1080 x 1350).
+  Matches his Meta Ads case-study PDFs: Plus Jakarta Sans, navy #0B1D33 grid background,
+  blue glow top-right, warm glow bottom-left, yellow #FFC72C pill and accents, blue #0B66C1.
+  Fill in by replacing the JSON inside the DATA script tag. Fonts load from ./fonts/
+  (npm i @fontsource/plus-jakarta-sans@5.1.1, then copy the latin 400/600/700/800 normal .woff2 files into ./fonts/).
+  Render with Playwright: viewport 1080x1350, deviceScaleFactor 1, full-page PNG screenshot.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "PJS"; font-weight: 400; src: url("fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "PJS"; font-weight: 600; src: url("fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "PJS"; font-weight: 700; src: url("fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "PJS"; font-weight: 800; src: url("fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
+  :root {
+    --navy: #0B1D33; --navy-2: #12294A; --blue: #0B66C1; --blue-2: #1E78D6;
+    --yellow: #FFC72C; --white: #FFFFFF; --muted: #A9B6C8; --rule: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: "PJS", sans-serif; color: var(--white); background: var(--navy);
+    position: relative; overflow: hidden; letter-spacing: -0.01em;
+  }
+  .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(700px 520px at 100% 0%, rgba(11,102,193,0.85), rgba(11,102,193,0) 70%),
+      radial-gradient(520px 420px at 0% 100%, rgba(255,199,44,0.20), rgba(255,199,44,0) 70%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 54px 54px,
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 54px 54px,
+      var(--navy);
+  }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 12px;
+         background: linear-gradient(90deg, #0B66C1, #84967A 50%, #FEC72D); }
+  .wrap { position: absolute; inset: 0; padding: 92px 84px 72px; display: flex; flex-direction: column; }
+  .pill { align-self: flex-start; background: var(--yellow); color: var(--navy); font-weight: 800;
+          font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; padding: 12px 28px; border-radius: 999px; }
+  h1 { font-weight: 800; font-size: 66px; line-height: 1.08; margin-top: 34px; letter-spacing: -0.025em; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .sub { font-weight: 400; font-size: 30px; line-height: 1.4; color: var(--muted); margin-top: 22px; }
+  .list { margin-top: 44px; display: flex; flex-direction: column; flex: 1; }
+  .item { display: flex; gap: 28px; padding: 26px 0; border-top: 1px solid var(--rule); align-items: flex-start; }
+  .item:last-child { border-bottom: 1px solid var(--rule); }
+  .num { flex: 0 0 58px; height: 58px; border-radius: 14px; background: var(--yellow); color: var(--navy);
+         font-weight: 800; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+  .item h3 { font-weight: 700; font-size: 34px; line-height: 1.2; }
+  .item p { font-weight: 400; font-size: 26px; line-height: 1.38; color: var(--muted); margin-top: 8px; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 36px; }
+  .who b { display: block; font-weight: 700; font-size: 30px; }
+  .who span { display: block; font-weight: 400; font-size: 24px; color: var(--muted); margin-top: 4px; }
+  .cta { font-weight: 600; font-size: 20px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bar"></div>
+<div class="wrap" id="root"></div>
+<script id="data" type="application/json">
+{
+  "pill": "GA4 & TRACKING",
+  "headline": "Before the December core update, <em>freeze your baseline</em>",
+  "sub": "Google told us it's coming. Use the quiet window.",
+  "items": [
+    {"title": "Export a clean baseline", "text": "GA4 landing pages + key events, and Search Console queries by page."},
+    {"title": "Annotate the dates", "text": "Mark 24 Nov and the December start so nobody blames tracking."},
+    {"title": "Audit your tags now", "text": "A broken GA4 or GTM setup mid-rollout hides the real cause."},
+    {"title": "Wait a full week", "text": "Judge impact only after the rollout has finished."}
+  ],
+  "name": "Muhammad Sulaman",
+  "role": "SEO & Paid Media | Full Stack Digital Marketer",
+  "cta": "Save this for later →"
+}
+</script>
+<script>
+  const d = JSON.parse(document.getElementById("data").textContent);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  // headline allows <em> only, for one yellow highlight
+  const headline = esc(d.headline).replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>");
+  document.getElementById("root").innerHTML = `
+    <div class="pill">${esc(d.pill)}</div>
+    <h1>${headline}</h1>
+    ${d.sub ? `<div class="sub">${esc(d.sub)}</div>` : ""}
+    <div class="list">
+      ${d.items.map((it, i) => `
+        <div class="item">
+          <div class="num">${i + 1}</div>
+          <div><h3>${esc(it.title)}</h3>${it.text ? `<p>${esc(it.text)}</p>` : ""}</div>
+        </div>`).join("")}
+    </div>
+    <div class="foot">
+      <div class="who"><b>${esc(d.name)}</b><span>${esc(d.role)}</span></div>
+      <div class="cta">${esc(d.cta)}</div>
+    </div>`;
+</script>
+</body>
+</html>

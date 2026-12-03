@@ -1,0 +1,14 @@
+{
+  "pill": "GA4 & TRACKING",
+  "headline": "Before the December core update, <em>freeze your baseline</em>",
+  "sub": "Google told us it's coming. Use the quiet window.",
+  "items": [
+    {"title": "Export a clean baseline", "text": "GA4 landing pages + key events, and Search Console queries by page."},
+    {"title": "Annotate the dates", "text": "Mark 24 Nov and the December start so nobody blames tracking."},
+    {"title": "Audit your tags now", "text": "A broken GA4 or GTM setup mid-rollout hides the real cause."},
+    {"title": "Wait a full week", "text": "Judge impact only after the rollout has finished."}
+  ],
+  "name": "Muhammad Sulaman",
+  "role": "SEO & Paid Media | Full Stack Digital Marketer",
+  "cta": "Save this for later →"
+}

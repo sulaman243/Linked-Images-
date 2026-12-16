@@ -4,7 +4,17 @@
 //    along the connectors) + a still PNG of one frame. The GIF is written first, so when the
 //    PNG exists the GIF is ready too.
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const fs = require('fs'), path = require('path'), { execFileSync, execSync } = require('child_process');
+// ffmpeg: use the system one, otherwise fetch a static build into a separate folder
+// (kept apart from node_modules so it doesn't disturb the playwright install).
+let FFMPEG = null;
+function ffmpeg() {
+  if (FFMPEG) return FFMPEG;
+  try { execSync('ffmpeg -version', { stdio: 'ignore' }); return (FFMPEG = 'ffmpeg'); } catch (e) {}
+  const dir = path.join(require('os').tmpdir(), 'ffm');
+  execSync('npm i --prefix ' + JSON.stringify(dir) + ' ffmpeg-static@5.2.0', { stdio: 'inherit' });
+  return (FFMPEG = require(path.join(dir, 'node_modules', 'ffmpeg-static')));
+}
 (async () => {
   const root = path.resolve(__dirname, '..');
   const tpls = {
@@ -39,13 +49,15 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
         await page.screenshot({ path: path.join(frames, String(i).padStart(4, '0') + '.png'), type: 'png' });
       }
       const gif = png.replace(/\.png$/, '.gif');
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, '%04d.png'),
+      execFileSync(ffmpeg(), ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(frames, '%04d.png'),
         '-vf', 'scale=864:1080:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
         '-loop', '0', gif]);
       // LinkedIn GIF limit: width x height x frames <= 36,152,320 (864x1080x36 = 33.6M)
       if (864 * 1080 * n > 36152320) console.warn('WARNING: GIF exceeds LinkedIn pixel budget in ' + f);
       fs.rmSync(frames, { recursive: true, force: true });
       console.log('gif ' + (fs.statSync(gif).size / 1e6).toFixed(2) + ' MB');
+      // the workflow's commit step only adds *.png, so stage the GIF here (it is committed with the PNG)
+      try { execFileSync('git', ['add', gif], { cwd: root }); } catch (e) { console.warn('could not stage ' + gif); }
       await page.evaluate(ms => window.renderFrame(ms), loop * 0.3);
     }
     await page.screenshot({ path: png, type: 'png' });
